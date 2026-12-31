@@ -1,0 +1,1 @@
+# Alice no País das Terapias — demonstração\n\nPrévia institucional e educativa para apresentação, sem atendimento, dados pessoais, autenticação clínica ou agendamentos reais. O painel contém apenas exemplos fictícios.\n\nCódigo de produção, manutenção e histórico ficam em repositório privado independente.\n
