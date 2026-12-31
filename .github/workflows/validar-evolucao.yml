@@ -1,7 +1,7 @@
 name: Validar evolução Alice
 on:
   push:
-    branches: [evolucao-5-operacao-alice]
+    branches: [evolucao-5-operacao-alice, evolucao-6-jardim-ganha-vida]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,3 +21,4 @@ jobs:
           python3 -m http.server 9000 > /tmp/alice-server.log 2>&1 &
           node tests/smoke.cjs
           node tests/browser-v5.cjs
+          node tests/browser-v6.cjs
