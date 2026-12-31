@@ -1,0 +1,71 @@
+/* Refinement: editorial illustrations retain their original proportions.
+   Cropping is reserved for deliberately framed portrait thumbnails. */
+.home-feature > img,
+.experience-hero > img,
+.garden-scene-picture > img,
+.garden-teaser-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.home-feature > img {
+  border-radius: 18px;
+  box-shadow: 0 10px 24px #394d3914;
+}
+.experience-hero > img { border-radius: 20px; }
+
+/* The institutional poster contains lettering: keep it completely visible,
+   and put the existing workshop caption beneath it rather than on top. */
+.atelier-cover {
+  display: grid;
+  justify-self: center;
+  width: 100%;
+  max-width: 440px;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  background: #f4f0e5;
+  border: 1px solid #d7d6c6;
+  border-radius: 22px;
+}
+.atelier-cover > img {
+  position: static;
+  display: block;
+  z-index: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  opacity: 1;
+}
+.atelier-cover .cover-slip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  max-width: none;
+  margin: 0;
+  padding: 15px 18px;
+  background: #f4f0e5;
+  border: 0;
+  border-top: 1px solid #d7d6c6;
+  border-radius: 0;
+  box-shadow: none;
+  rotate: 0deg;
+}
+.atelier-cover .cover-slip strong {
+  font-size: clamp(19px, 2.3vw, 25px);
+  line-height: 1.25;
+  letter-spacing: -.3px;
+}
+.atelier-cover .cover-slip span,
+.atelier-cover .cover-slip small { letter-spacing: .7px; }
+@media (max-width: 600px) {
+  .home-feature > img, .experience-hero > img { border-radius: 14px; }
+  .atelier-cover { max-width: 370px; border-radius: 18px; }
+}
