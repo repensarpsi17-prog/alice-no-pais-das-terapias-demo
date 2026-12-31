@@ -17,3 +17,8 @@ img[src*="lili-proposta.webp"]{transform-origin:50% 85%;animation:lili-balance 6
 .reading-still img[src*="lili-proposta.webp"],body.still img[src*="lili-proposta.webp"]{animation:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){img[src*="lili-proposta.webp"]{animation:none!important;transform:none!important}}
 @media print{img[src*="lili-proposta.webp"]{animation:none!important;transform:none!important}}
+
+/* A pausa também interrompe a animação interna das pálpebras. */
+.reading-still img[src$="lili-proposta.webp.svg"],body.still img[src$="lili-proposta.webp.svg"]{content:url("lili-proposta.webp")}
+@media(prefers-reduced-motion:reduce){img[src$="lili-proposta.webp.svg"]{content:url("lili-proposta.webp")}}
+@media print{img[src$="lili-proposta.webp.svg"]{content:url("lili-proposta.webp")}}
