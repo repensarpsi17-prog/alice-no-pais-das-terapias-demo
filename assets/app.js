@@ -3,16 +3,6 @@ const $=id=>document.getElementById(id);
 const toggle=document.querySelector('.mobile-toggle'),nav=$('nav');
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu')}));
-const emotions=[
-{label:'Alegria',icon:'✿',color:'#c19a3b',text:'Que tal desenhar ou contar para um adulto algo que deixou seu dia especial?'},
-{label:'Tristeza',icon:'❀',color:'#7b93b2',text:'Tudo bem sentir tristeza. Se quiser, escolha uma pessoa de confiança para conversar ou faça um desenho de como se sente.'},
-{label:'Medo',icon:'✧',color:'#9a83ba',text:'Você pode pedir companhia a um adulto de confiança e contar o que está deixando você preocupado.'},
-{label:'Raiva',icon:'✽',color:'#bc756b',text:'Experimente pedir uma pausa e dizer o que precisa. Um adulto pode ajudar você a encontrar um jeito seguro de expressar a raiva.'},
-{label:'Calma',icon:'❋',color:'#70957d',text:'Observe algo bonito ao seu redor. Se quiser, conte a alguém o que costuma trazer uma sensação de tranquilidade.'}];
-const emotionGrid=$('emotion-grid'),result=$('emotion-result');
-function displayEmotion(emotion){emotionGrid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.emotion===emotion?.label)));result.replaceChildren();const icon=document.createElement('span');icon.className='emotion-art';icon.textContent=emotion?.icon||'✿';icon.setAttribute('aria-hidden','true');if(emotion)icon.style.color=emotion.color;const body=document.createElement('div'),title=document.createElement('h3'),p=document.createElement('p');title.textContent=emotion?emotion.label:'Toda emoção merece um lugar.';p.textContent=emotion?emotion.text:'Escolha uma flor do jardim para começar.';body.append(title,p);result.append(icon,body)}
-emotions.forEach(e=>{const b=document.createElement('button');b.className='emotion';b.type='button';b.dataset.emotion=e.label;b.setAttribute('aria-pressed','false');b.style.setProperty('--emotion',e.color);const icon=document.createElement('span');icon.textContent=e.icon;icon.setAttribute('aria-hidden','true');b.append(icon,document.createTextNode(e.label));b.addEventListener('click',()=>displayEmotion(e));emotionGrid.append(b)});
-$('reset-emotion').addEventListener('click',()=>{displayEmotion(null);emotionGrid.querySelector('button').focus()});
 const articles=[
 {category:'Emoções',title:'Conversas que acolhem sentimentos',summary:'Pequenas oportunidades para nomear e reconhecer o que sentimos.',body:'Pergunte como foi o dia e dê tempo para a criança responder. Você pode oferecer palavras para nomear sentimentos sem impor interpretações. Escutar é mais importante do que encontrar uma resposta perfeita.'},
 {category:'Família',title:'O valor do tempo compartilhado',summary:'Momentos de presença e atenção no cotidiano da família.',body:'Reserve um momento possível para brincar, ler ou conversar sem outras distrações. Não precisa ser longo. O importante é que a criança tenha espaço para participar e escolher o que compartilhar.'},
