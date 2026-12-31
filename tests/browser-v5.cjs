@@ -7,15 +7,17 @@ const assert=require('node:assert/strict');
  const base=process.env.BASE_URL||'http://127.0.0.1:9000';
  const go=async file=>{await page.goto(base+'/'+file);await page.waitForLoadState('load')};
  const click=async selector=>page.locator(selector).click();
+ const overflow=[];
  for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});
    for(const file of ['index.html','universo.html','atelier.html','social.html','admin.html']){
      await go(file);
-     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),file+' transbordamento em '+width);
+     const over=await page.evaluate(()=>{const w=innerWidth;if(document.documentElement.scrollWidth<=w+1)return null;return {scrollWidth:document.documentElement.scrollWidth,offenders:Array.from(document.querySelectorAll('body *')).filter(e=>{const b=e.getBoundingClientRect();return b.right>w+1&&b.width>0&&getComputedStyle(e).position!=='absolute'&&!e.closest('.table-wrap,.dash-side nav,.profile-photo,.studio-preview')}).slice(0,12).map(e=>({tag:e.tagName,cls:e.className,id:e.id,right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)}))}});if(over)overflow.push({file,width,over});
      assert.equal(await page.locator('.mascot-launch').count(),1,file+' mascote');
      assert(await page.evaluate(()=>Array.from(document.images).filter(i=>i.loading!=='lazy').every(i=>i.complete&&i.naturalWidth>0)),file+' imagem');
    }
  }
+ assert.deepEqual(overflow,[],'Transbordamentos: '+JSON.stringify(overflow));
  await page.setViewportSize({width:1440,height:900});
  await go('index.html');
  assert.equal(await page.locator('#emotion-grid button').count(),22);

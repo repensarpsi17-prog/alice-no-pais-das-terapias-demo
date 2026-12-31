@@ -40,3 +40,22 @@
 #preview-dimensions{text-align:center;margin:0 0 10px}
 @media(max-width:940px){.plan-form{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.plan-form{grid-template-columns:1fr}}
+/* Intrinsic width fixes for narrow screens: allow grid items and native inputs to shrink. */
+.hero>*,.about>*,.family>*,.contact>*,.philosophy>*,.world-grid>*,.journey-section>*,.experience-hero>*,.atelier-hero>*,.studio-layout>*,.home-feature>*,.footer-top>*,.lili-story-section>*,.kit-link-section>*,.school-section>*{min-width:0}
+.booking,.booking label,.journey-form,.journey-form label,.search-label,.studio-controls label{min-width:0}
+.booking select,.journey-form select,.search-label input,.studio-controls select,.studio-controls input,.studio-controls textarea{width:100%;min-width:0;max-width:100%}
+.button{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:420px){
+ .nav-shell{gap:8px;padding-inline:4%}
+ .nav-shell .mark{width:35px;height:35px;flex-shrink:0}
+ .nav-shell .mark b{inset:14px}
+ .nav-shell .brand{gap:7px;font-size:26px}
+ .nav-shell .brand small{letter-spacing:1.45px;font-size:8px}
+ .mobile-toggle{padding:5px;flex-shrink:0}
+ .booking{padding:16px}
+ .section h2,.hero h1,.experience-hero h1,.atelier-hero h1,.admin h1,.dashboard h1{overflow-wrap:anywhere}
+ .studio-layout{grid-template-columns:minmax(0,1fr)}
+ .admin section{padding:16px;min-width:0}
+ .dash-head{flex-wrap:wrap}
+ .hero-actions>*{min-width:0}
+}
