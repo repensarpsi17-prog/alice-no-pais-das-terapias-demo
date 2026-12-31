@@ -29,7 +29,7 @@ const assert=require('node:assert/strict');
  await page.locator('#story-companion').selectOption('turtle');await page.locator('#story-place').selectOption('library');await page.locator('#story-discovery').selectOption('star');await click('#story-create');assert.match(await page.locator('#story-text').innerText(),/tartaruga.*biblioteca.*estrela/);
  const story=await page.locator('#story-text').innerText();await click('#story-surprise');assert.notEqual(await page.locator('#story-text').innerText(),story);
  await click('[data-garden-spot="faces"]');for(const face of ['smile','sad','surprise','calm','curious','frustrated']){await click('#expression-list [data-expression="'+face+'"]');assert.equal(await page.locator('.expression-face').getAttribute('data-expression'),face)}
- await click('[data-garden-spot="art"]');await click('[data-garden-panel="art"] a');assert.match(page.url(),/#criacao$/);
+ await click('[data-garden-spot="art"]');await click('[data-garden-panel="art"] a[href="#criacao"]');assert.match(page.url(),/#criacao$/);
  const pixel=()=>page.locator('#magic-canvas').evaluate(e=>Array.from(e.getContext('2d').getImageData(500,320,1,1).data));
  const before=await pixel();await click('[data-art-tool="flower"]');await click('#art-center');assert.notDeepEqual(await pixel(),before);await click('#art-undo');assert.deepEqual(await pixel(),before);
  await click('[data-art-tool="brush"]');const canvas=page.locator('#magic-canvas');await canvas.scrollIntoViewIfNeeded();const rect=await canvas.boundingBox();await page.mouse.move(rect.x+rect.width*.5,rect.y+rect.height*.5);await page.mouse.down();await page.mouse.move(rect.x+rect.width*.65,rect.y+rect.height*.55,{steps:8});await page.mouse.up();assert.notDeepEqual(await pixel(),before);
