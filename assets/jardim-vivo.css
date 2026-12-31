@@ -137,3 +137,43 @@
 /* More menu items: retain the desktop navigation on wide displays, use the established accessible menu otherwise. */
 @media(max-width:1100px){.header .mobile-toggle{display:block}.header nav{display:none;position:absolute;left:0;right:0;top:100%;padding:20px 5%;background:var(--paper);box-shadow:0 8px 15px #243d3522;flex-direction:column;align-items:start;gap:14px;font-size:15px;max-height:calc(100dvh - 90px);overflow:auto}.header nav.open{display:flex}}
 @media print{.garden-drift,.garden-motion,.garden-teaser-link,.garden-spot,.magic-toolbox,.magic-bottom{display:none!important}}
+/* Storybook coloring — original line art, child-controlled paint. */
+.lili-comics{max-width:1280px;margin:0 auto;padding:clamp(30px,5vw,65px) 5%;scroll-margin-top:100px}
+.comic-layout{display:grid;grid-template-columns:minmax(215px,290px) minmax(0,1fr);gap:18px;align-items:start}
+.comic-controls,.comic-workshop{background:#fffcf4;border:1px solid #d4d9c7;border-radius:20px;min-width:0;padding:18px}
+.comic-cover{border:1px solid #d5d3c5;background:white;border-radius:12px;overflow:hidden;padding:4px}
+.comic-cover img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.comic-controls h3,.comic-story-captions h3{font:1.3rem/1.25 var(--serif);margin:17px 0 9px}
+.comic-scenes{display:grid;gap:7px}
+.comic-scenes button{font-weight:700;text-align:left;background:#f8f3e7;border:1px solid #d5d7c5;border-radius:10px;padding:11px 12px;color:#304d3b;font-size:.86rem}
+.comic-scenes button[aria-pressed=true],.comic-tool[aria-pressed=true]{background:#dce9d6;outline:2px solid #769779}
+.comic-narrative{background:#ede6d5;border-radius:12px;padding:13px;margin-top:16px;min-width:0}
+.comic-narrative h3{margin:0 0 7px}.comic-narrative p{font-size:.9rem;margin:0;line-height:1.5}
+.comic-toolbar{display:grid;gap:5px;padding:0 0 12px}
+.comic-pen-controls,.comic-colors{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.comic-tool{border:1px solid #cfd4c0;background:#f8f2e5;color:#34513b;border-radius:9px;padding:8px 10px;font-size:.85rem;font-weight:700;min-height:38px}
+.comic-pen-controls label{display:flex;gap:7px;align-items:center;font-weight:700;font-size:.8rem}
+.comic-pen-controls select{padding:6px 7px;border:1px solid #c7c9b9;border-radius:8px;background:#fdf9ee;color:#284438}
+.comic-colors .garden-palette{margin:8px 0 4px}
+.comic-colors .garden-custom{margin:8px 0 2px}
+.comic-paper{background:#e4e8da;border:1px solid #cbd4bf;border-radius:14px;padding:8px}
+#comic-canvas{display:block;width:min(100%,640px);height:auto;aspect-ratio:1;margin:0 auto;background:white;touch-action:none;cursor:crosshair;border-radius:8px}
+.comic-bottom,.comic-edit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.comic-bottom{padding-top:13px}.comic-bottom .button{min-height:40px;padding:9px 13px;font-size:.83rem}
+.comic-bottom button:disabled{opacity:.45;cursor:not-allowed}
+.comic-story-captions{margin-top:22px}
+.comic-words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.comic-words article{border:1px solid #d9daca;border-radius:14px;background:#f8f1e3;padding:14px;min-width:0}
+.comic-words p{margin:6px 0 0;font-size:.9rem;line-height:1.5}
+.comic-guide-link{display:inline-block;margin-top:6px}
+.reading-contrast .comic-controls,.reading-contrast .comic-workshop,.reading-contrast .comic-narrative,.reading-contrast .comic-words article{background:#fff;color:#172e22;border-color:#2a4435}
+@media(max-width:900px){.comic-layout{grid-template-columns:minmax(0,1fr)}.comic-controls{display:grid;grid-template-columns:minmax(95px,160px) minmax(0,1fr);gap:10px;align-items:start}.comic-cover{grid-row:span 3}.comic-controls>h3{margin:0 0 4px}.comic-scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.comic-scenes button:last-child{grid-column:span 2}.comic-narrative{margin:0}.comic-words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.comic-controls{grid-template-columns:minmax(0,1fr)}.comic-cover{grid-row:auto;width:min(100%,220px);margin:auto}.comic-controls,.comic-workshop{padding:12px}.comic-scenes{gap:7px}.comic-scenes button{padding:8px;font-size:.8rem}.comic-paper{padding:4px}.comic-words{grid-template-columns:minmax(0,1fr)}}
+#comic-print-sheet{display:none}
+#comic-canvas:focus-visible{outline:3px solid #42634a;outline-offset:3px}
+@media print{
+ html.printing-comic body>*:not(#comic-print-sheet){display:none!important}
+ html.printing-comic #comic-print-sheet{display:block!important;width:100%;margin:0;padding:0}
+ html.printing-comic #comic-print-sheet img{display:block;max-width:100%;max-height:92vh;height:auto;width:auto;margin:auto}
+ html.printing-comic body{background:white!important}
+}

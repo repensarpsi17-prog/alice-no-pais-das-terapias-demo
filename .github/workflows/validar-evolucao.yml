@@ -22,3 +22,4 @@ jobs:
           node tests/smoke.cjs
           node tests/browser-v5.cjs
           node tests/browser-v6.cjs
+          node tests/comic-v6.cjs
