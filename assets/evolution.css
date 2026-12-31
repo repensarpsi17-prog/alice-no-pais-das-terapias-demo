@@ -59,3 +59,9 @@
  .dash-head{flex-wrap:wrap}
  .hero-actions>*{min-width:0}
 }
+/* Extra navigation item fits by switching to the same accessible mobile menu on tablets. */
+@media(max-width:900px){
+ .header .mobile-toggle{display:block}
+ .header nav{display:none;position:absolute;left:0;right:0;top:100%;padding:20px 5%;background:var(--paper);box-shadow:0 8px 15px #243d3522;flex-direction:column;align-items:start;gap:14px;font-size:15px;max-height:calc(100dvh - 90px);overflow:auto}
+ .header nav.open{display:flex}
+}
