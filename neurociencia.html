@@ -10,8 +10,120 @@ img[src*="lili-proposta.webp"]{transform-origin:50% 85%;animation:lili-balance 6
 .reading-still img[src*="lili-proposta.webp"],body.still img[src*="lili-proposta.webp"]{animation:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){img[src*="lili-proposta.webp"]{animation:none!important;transform:none!important}}
 @media print{img[src*="lili-proposta.webp"]{animation:none!important;transform:none!important}}
-</style><style>.reading-still img[src*="lili-proposta.webp.svg"],body.still img[src*="lili-proposta.webp.svg"]{content:url("assets/lili-proposta.webp")}</style></head><body><header><a href="index.html">← Alice no País das Terapias</a><strong>Dra. Alice Marques</strong><button id="motion">Pausar movimentos</button></header><main><section class="hero"><div><small>NEUROCIÊNCIA INFANTIL • APRENDER BRINCANDO</small><h1>O País das Maravilhas do Cérebro</h1><p>Pequenas descobertas, grandes transformações. Venha explorar com Lili como aprendemos, sentimos e lembramos!</p><a href="#explorar">Começar a aventura ↓</a></div><img src="assets/lili-proposta.webp.svg" alt="Lili, personagem do universo infantil"></section><h2 id="explorar">Escolha sua aventura</h2><div class="grid"><section class="card"><h2>🌱 Jardim dos neurônios</h2><div class="brain" aria-hidden="true">🧠</div><p>Os neurônios são células que se comunicam. Aprender e praticar pode modificar as conexões entre elas.</p><svg viewBox="0 0 300 100" width="100%" aria-hidden="true"><path id="signal" d="M35 50 Q100 5 150 50 T265 50" fill="none" stroke="#9475c4" stroke-width="5" stroke-dasharray="8 5"/><g fill="#e8a6c8" stroke="#72529c" stroke-width="3"><circle cx="35" cy="50" r="20"/><circle cx="150" cy="50" r="20"/><circle cx="265" cy="50" r="20"/></g><circle id="pulse" cx="35" cy="50" r="8" fill="#ffca54"/></svg><button id="send">Enviar um sinal</button><p id="neuron" class="feedback" aria-live="polite">Experimente enviar uma mensagem entre as células.</p></section><section class="card"><h2>💗 Reino das emoções</h2><p>Como você se sente? Todas as emoções merecem respeito.</p><div class="choices" id="emotions"></div><p id="emotion" class="feedback" aria-live="polite">Escolha uma emoção.</p></section><section class="card"><h2>🧩 Laboratório da memória</h2><p>Encontre os pares de figuras, sem pressa!</p><div class="memory" id="memory"></div><p id="score" aria-live="polite"></p><button id="restart">Jogar novamente</button></section><section class="card"><h2>🦋 Jardim da tranquilidade</h2><p>Se quiser, acompanhe a borboleta respirando suavemente, sem prender o ar. Pare se sentir desconforto.</p><div class="orb" id="orb" aria-hidden="true">🦋</div><p id="breath" aria-live="polite">Pronto quando você quiser.</p><button id="breathing">Começar</button></section></div><section><h2>📚 Biblioteca para famílias e educadores</h2><details><summary>Como o cérebro aprende?</summary><p>Experiências, prática, descanso e relações acolhedoras ajudam o desenvolvimento. A neuroplasticidade é a capacidade do sistema nervoso de mudar com experiências.</p></details><details><summary>Atenção, memória e brincadeiras</summary><p>Brincadeiras adequadas à idade permitem praticar atenção, planejamento e memória. Cada criança tem seu ritmo; jogos não medem inteligência.</p></details><details><summary>Emoções e vínculos</summary><p>Adultos disponíveis ajudam crianças a reconhecer emoções e desenvolver estratégias de regulação. Acolher não significa aceitar comportamentos que machucam.</p></details><details><summary>Neurodiversidade</summary><p>Existem diferentes formas de aprender, comunicar e perceber o mundo. Autismo e TDAH exigem compreensão individualizada; esta página não realiza avaliação.</p></details><details><summary>Sono e desenvolvimento</summary><p>Rotinas de sono adequadas à idade e oportunidades de brincar e descansar favorecem o bem-estar e a aprendizagem.</p></details><p>Leitura complementar: <a href="https://developingchild.harvard.edu/">Center on the Developing Child — Harvard</a> · <a href="https://www.unicef.org/parenting">UNICEF Parenting</a>.</p></section><p><strong>Dra. Alice Marques</strong> · Psicóloga · CRP 01/29578</p><p>Material demonstrativo educativo sujeito à revisão profissional. Não substitui atendimento, não realiza diagnóstico e não coleta respostas ou dados pessoais.</p><a href="index.html#contato">Informações e contato</a></main><footer>Alice no País das Terapias · Dra. Alice Marques</footer><script>
+
+/* Seis estações: duas fileiras completas no desktop e três no tablet. */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{min-width:0}
+.card:nth-child(5){background:linear-gradient(155deg,#dceff8,#e8f4ff)}
+.card:nth-child(6){background:linear-gradient(155deg,#f9dfce,#ffeddc)}
+.new-adventure{display:flex;flex-direction:column}
+.new-adventure h2{margin-bottom:12px}
+.new-adventure p{margin:8px 0 16px}
+.sense-scene{min-height:112px;display:grid;place-items:center;border-radius:22px;background:#ffffffa0;border:1px solid #bad9e6;margin:8px 0 12px;position:relative;overflow:hidden}
+.sense-symbol{font-size:62px;line-height:1;animation:discover-float 4.5s ease-in-out infinite}
+.sense-scene::before,.sense-scene::after{content:"✧";position:absolute;color:#8ca7c8;font-size:28px;animation:discover-float 5s ease-in-out infinite;left:14%;top:15%}
+.sense-scene::after{left:auto;right:15%;top:auto;bottom:12%;animation-delay:-2s;color:#b59ac9}
+.sense-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sense-options button{padding:9px 5px;border-color:#a4c7d9;border-radius:13px;font-size:15px;min-height:44px}
+.sense-options button:last-child{grid-column:1/-1}
+.sense-options button.is-right,.attention-board button.is-right{background:#d3efda;border-color:#548864;color:#234d36}
+.sense-options button[aria-disabled=true],.attention-board button[aria-disabled=true]{cursor:default}
+.new-adventure .game-feedback{min-height:74px;font-size:16px;margin:12px 0}
+.new-adventure .next-round{margin-top:auto;align-self:flex-start;font-size:16px;min-height:46px;padding:10px 16px}
+.attention-target{min-height:66px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fffaf1;border:1px solid #e9bc9a;border-radius:17px;margin:8px 0 12px;font-size:16px;font-weight:650;text-align:center}
+.attention-target span{font-size:30px;line-height:1}
+.attention-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.attention-board button{font-size:28px;line-height:1;display:grid;place-items:center;padding:6px;min-height:49px;border-radius:13px;border-color:#e2ac95;background:#fffaf4}
+.attention-board button:not([aria-disabled=true]):hover,.attention-board button:not([aria-disabled=true]):focus-visible{background:#ffebc6}
+.new-adventure .is-right{animation:discover-celebrate .6s ease-out}
+@keyframes discover-float{50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes discover-celebrate{50%{transform:scale(1.06)}}
+@media(max-width:1030px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.new-adventure *,.sense-scene::before,.sense-scene::after{animation:none!important}}
+body.still .new-adventure *,body.still .sense-scene::before,body.still .sense-scene::after{animation:none!important}
+</style><style>.reading-still img[src*="lili-proposta.webp.svg"],body.still img[src*="lili-proposta.webp.svg"]{content:url("assets/lili-proposta.webp")}</style></head><body><header><a href="index.html">← Alice no País das Terapias</a><strong>Dra. Alice Marques</strong><button id="motion">Pausar movimentos</button></header><main><section class="hero"><div><small>NEUROCIÊNCIA INFANTIL • APRENDER BRINCANDO</small><h1>O País das Maravilhas do Cérebro</h1><p>Pequenas descobertas, grandes transformações. Venha explorar com Lili como aprendemos, sentimos e lembramos!</p><a href="#explorar">Começar a aventura ↓</a></div><img src="assets/lili-proposta.webp.svg" alt="Lili, personagem do universo infantil"></section><h2 id="explorar">Escolha sua aventura</h2><div class="grid"><section class="card"><h2>🌱 Jardim dos neurônios</h2><div class="brain" aria-hidden="true">🧠</div><p>Os neurônios são células que se comunicam. Aprender e praticar pode modificar as conexões entre elas.</p><svg viewBox="0 0 300 100" width="100%" aria-hidden="true"><path id="signal" d="M35 50 Q100 5 150 50 T265 50" fill="none" stroke="#9475c4" stroke-width="5" stroke-dasharray="8 5"/><g fill="#e8a6c8" stroke="#72529c" stroke-width="3"><circle cx="35" cy="50" r="20"/><circle cx="150" cy="50" r="20"/><circle cx="265" cy="50" r="20"/></g><circle id="pulse" cx="35" cy="50" r="8" fill="#ffca54"/></svg><button id="send">Enviar um sinal</button><p id="neuron" class="feedback" aria-live="polite">Experimente enviar uma mensagem entre as células.</p></section><section class="card"><h2>💗 Reino das emoções</h2><p>Como você se sente? Todas as emoções merecem respeito.</p><div class="choices" id="emotions"></div><p id="emotion" class="feedback" aria-live="polite">Escolha uma emoção.</p></section><section class="card"><h2>🧩 Laboratório da memória</h2><p>Encontre os pares de figuras, sem pressa!</p><div class="memory" id="memory"></div><p id="score" aria-live="polite"></p><button id="restart">Jogar novamente</button></section><section class="card"><h2>🦋 Jardim da tranquilidade</h2><p>Se quiser, acompanhe a borboleta respirando suavemente, sem prender o ar. Pare se sentir desconforto.</p><div class="orb" id="orb" aria-hidden="true">🦋</div><p id="breath" aria-live="polite">Pronto quando você quiser.</p><button id="breathing">Começar</button></section>
+<section class="card new-adventure" id="sentidos">
+  <h2>🔎 Detetive dos sentidos</h2>
+  <p>O cérebro recebe informações do mundo pelos sentidos. Qual deles ajuda nesta descoberta?</p>
+  <div class="sense-scene" aria-hidden="true"><span class="sense-symbol" id="sense-symbol">🌷</span></div>
+  <p id="sense-clue"><strong>Perceber o perfume de uma flor.</strong></p>
+  <div class="sense-options" role="group" aria-label="Escolha um sentido">
+    <button type="button" data-sense="vision">👁️ Visão</button>
+    <button type="button" data-sense="hearing">👂 Audição</button>
+    <button type="button" data-sense="smell">👃 Olfato</button>
+    <button type="button" data-sense="taste">👅 Paladar</button>
+    <button type="button" data-sense="touch">✋ Tato</button>
+  </div>
+  <p class="game-feedback" id="sense-feedback" role="status">Escolha uma resposta. Sem pressa!</p>
+  <button class="next-round" type="button" id="sense-next">Outra descoberta →</button>
+</section>
+<section class="card new-adventure" id="atencao">
+  <h2>⭐ Caça aos detalhes</h2>
+  <p>Vamos brincar de observar! Encontre a figura igual à que aparece no quadro. Não há cronômetro.</p>
+  <div class="attention-target">Procure: <span id="attention-icon" aria-hidden="true">⭐</span><strong id="attention-name">estrela</strong></div>
+  <div class="attention-board" id="attention-board" role="group" aria-label="Figuras para encontrar"></div>
+  <p class="game-feedback" id="attention-feedback" role="status">Olhe com carinho e escolha uma figura.</p>
+  <button class="next-round" type="button" id="attention-next">Brincar de novo →</button>
+</section>
+</div><section><h2>📚 Biblioteca para famílias e educadores</h2><details><summary>Como o cérebro aprende?</summary><p>Experiências, prática, descanso e relações acolhedoras ajudam o desenvolvimento. A neuroplasticidade é a capacidade do sistema nervoso de mudar com experiências.</p></details><details><summary>Atenção, memória e brincadeiras</summary><p>Brincadeiras adequadas à idade permitem praticar atenção, planejamento e memória. Cada criança tem seu ritmo; jogos não medem inteligência.</p></details><details><summary>Emoções e vínculos</summary><p>Adultos disponíveis ajudam crianças a reconhecer emoções e desenvolver estratégias de regulação. Acolher não significa aceitar comportamentos que machucam.</p></details><details><summary>Neurodiversidade</summary><p>Existem diferentes formas de aprender, comunicar e perceber o mundo. Autismo e TDAH exigem compreensão individualizada; esta página não realiza avaliação.</p></details><details><summary>Sono e desenvolvimento</summary><p>Rotinas de sono adequadas à idade e oportunidades de brincar e descansar favorecem o bem-estar e a aprendizagem.</p></details><p>Leitura complementar: <a href="https://developingchild.harvard.edu/">Center on the Developing Child — Harvard</a> · <a href="https://www.unicef.org/parenting">UNICEF Parenting</a>.</p></section><p><strong>Dra. Alice Marques</strong> · Psicóloga · CRP 01/29578</p><p>Material demonstrativo educativo sujeito à revisão profissional. Não substitui atendimento, não realiza diagnóstico e não coleta respostas ou dados pessoais.</p><a href="index.html#contato">Informações e contato</a></main><footer>Alice no País das Terapias · Dra. Alice Marques</footer><script>
 const $=id=>document.getElementById(id);let still=matchMedia('(prefers-reduced-motion: reduce)').matches;function motion(){document.body.classList.toggle('still',still);$('motion').textContent=still?'Permitir movimentos':'Pausar movimentos'}motion();$('motion').onclick=()=>{still=!still;motion()};let signalRun=0;$('send').onclick=()=>{let run=++signalRun,start=performance.now();$('neuron').textContent='Uma mensagem percorre esta rede ilustrativa!';function frame(now){if(run!==signalRun)return;let p=still?1:Math.min(1,(now-start)/1400),path=$('signal'),pt=path.getPointAtLength(path.getTotalLength()*p);$('pulse').setAttribute('cx',pt.x);$('pulse').setAttribute('cy',pt.y);if(p<1)requestAnimationFrame(frame);else $('neuron').textContent='As células do sistema nervoso se comunicam por sinais elétricos e químicos.'}requestAnimationFrame(frame)};
 const feelings=[['😊 Alegria','Compartilhe um momento feliz.'],['😢 Tristeza','Você pode procurar alguém de confiança.'],['😠 Raiva','Você pode expressar sua raiva sem machucar ninguém.'],['😨 Medo','Peça ajuda a um adulto de confiança.'],['😟 Preocupação','Uma coisa de cada vez.'],['😌 Calma','Perceba o que ajuda você a se sentir tranquilo.'],['😳 Vergonha','Tudo bem precisar de tempo.']];feelings.forEach(([name,msg])=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{$('emotion').textContent=msg};$('emotions').append(b)});
 let first=null,locked=false,pairs=0,round=0;function game(){round++;first=null;locked=false;pairs=0;$('memory').replaceChildren();$('score').textContent='0 de 4 pares';let a=['🌈','🦋','🌻','⭐','🌈','🦋','🌻','⭐'];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach((v,i)=>{let b=document.createElement('button');b.textContent='?';b.setAttribute('aria-label','Carta '+(i+1));b.onclick=()=>{if(locked||first===b||b.disabled)return;b.textContent=v;b.setAttribute('aria-label',v);if(!first){first=b;return}let old=first;first=null;if(old.textContent===v){old.disabled=b.disabled=true;pairs++;$('score').textContent=pairs===4?'Você encontrou todos os pares!':pairs+' de 4 pares'}else{locked=true;let current=round;setTimeout(()=>{if(current!==round)return;old.textContent=b.textContent='?';old.setAttribute('aria-label','Carta fechada');b.setAttribute('aria-label','Carta fechada');locked=false},850)}};$('memory').append(b)})}game();$('restart').onclick=game;let timer=null;$('breathing').onclick=()=>{if(timer!==null){clearInterval(timer);timer=null;$('orb').classList.remove('active');$('breath').textContent='Muito bem. Respire naturalmente.';$('breathing').textContent='Começar';return}let inhale=true;$('orb').classList.add('active');$('breath').textContent='Inspire suavemente';$('breathing').textContent='Parar';timer=setInterval(()=>{inhale=!inhale;$('breath').textContent=inhale?'Inspire suavemente':'Expire suavemente'},4000)};
+
+;(()=>{
+  const senseQuestions=[
+    {icon:'🌷',clue:'Perceber o perfume de uma flor.',answer:'smell',explain:'O olfato ajuda a perceber cheiros.'},
+    {icon:'🔔',clue:'Escutar o som de um sino.',answer:'hearing',explain:'A audição ajuda a perceber os sons.'},
+    {icon:'🌈',clue:'Ver as cores de um arco-íris.',answer:'vision',explain:'A visão ajuda a perceber cores e formas.'},
+    {icon:'🍋',clue:'Perceber o sabor azedo de um limão.',answer:'taste',explain:'O paladar ajuda a perceber sabores.'},
+    {icon:'🧸',clue:'Sentir a maciez de um ursinho.',answer:'touch',explain:'O tato ajuda a perceber texturas.'}
+  ];
+  const senseButtons=[...document.querySelectorAll('[data-sense]')];
+  let senseIndex=0,senseSolved=false;
+  function renderSense(){
+    const q=senseQuestions[senseIndex];
+    $('sense-symbol').textContent=q.icon;
+    $('sense-clue').querySelector('strong').textContent=q.clue;
+    $('sense-feedback').textContent='Escolha uma resposta. Sem pressa!';
+    senseSolved=false;
+    senseButtons.forEach(b=>{b.classList.remove('is-right');b.removeAttribute('aria-disabled')});
+  }
+  senseButtons.forEach(b=>b.addEventListener('click',()=>{
+    if(senseSolved)return;
+    const q=senseQuestions[senseIndex];
+    if(b.dataset.sense===q.answer){
+      senseSolved=true;b.classList.add('is-right');
+      senseButtons.forEach(item=>item.setAttribute('aria-disabled','true'));
+      $('sense-feedback').textContent='Muito bem! '+q.explain;
+    }else $('sense-feedback').textContent='Boa tentativa! Pense na pista e escolha outro sentido.';
+  }));
+  $('sense-next').addEventListener('click',()=>{senseIndex=(senseIndex+1)%senseQuestions.length;renderSense()});
+  renderSense();
+  const figures=[['⭐','estrela'],['🌙','lua'],['🌷','flor'],['🍀','trevo'],['🦋','borboleta'],['🐞','joaninha'],['☀️','sol'],['🍎','maçã'],['☁️','nuvem']];
+  let lastTarget=-1;
+  function renderAttention(){
+    const target=(lastTarget+1+Math.floor(Math.random()*(figures.length-1)))%figures.length;
+    lastTarget=target;
+    const chosen=figures[target];
+    $('attention-icon').textContent=chosen[0];$('attention-name').textContent=chosen[1];
+    $('attention-feedback').textContent='Olhe com carinho e escolha uma figura.';
+    let items=figures.slice();
+    for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
+    const board=$('attention-board');board.replaceChildren();let solved=false;
+    items.forEach(([icon,name])=>{
+      const b=document.createElement('button');b.type='button';b.textContent=icon;b.setAttribute('aria-label',name);
+      b.addEventListener('click',()=>{
+        if(solved)return;
+        if(name===chosen[1]){
+          solved=true;b.classList.add('is-right');
+          [...board.children].forEach(item=>item.setAttribute('aria-disabled','true'));
+          $('attention-feedback').textContent='Você encontrou! A atenção nos ajuda a escolher o que observar.';
+        }else $('attention-feedback').textContent='Quase! Compare com a figura do quadro e tente novamente.';
+      });
+      board.append(b);
+    });
+  }
+  $('attention-next').addEventListener('click',renderAttention);renderAttention();
+})();
 </script></body></html>
