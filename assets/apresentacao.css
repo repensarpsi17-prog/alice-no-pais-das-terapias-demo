@@ -69,3 +69,8 @@
   .home-feature > img, .experience-hero > img { border-radius: 14px; }
   .atelier-cover { max-width: 370px; border-radius: 18px; }
 }
+
+/* Movimento perceptível na apresentação da guardiã, com interação por toque. */
+@keyframes lili-guardian{0%,100%{transform:translateY(0) rotate(-1deg)}25%{transform:translateY(-10px) rotate(2deg)}50%{transform:translateY(-3px) rotate(-2deg)}75%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes lili-hello{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-15px) rotate(-5deg)}60%{transform:translateY(-8px) rotate(4deg)}}
+.mascot-feature-art{position:relative;padding:18px 12px;overflow:hidden}.mascot-feature-art .lili-portrait-button{border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center;width:100%;color:inherit}.mascot-feature-art .lili-portrait-button img{animation:lili-guardian 4.8s ease-in-out infinite;transform-origin:50% 88%;max-width:90%;height:auto;max-height:310px}.mascot-feature-art .lili-portrait-button:hover img,.mascot-feature-art .lili-portrait-button:focus-visible img{animation:lili-hello 1.4s ease-in-out infinite}.lili-invite{font-size:.8rem;margin:10px 0 0;color:#355344;text-align:center}.lili-portrait-button:focus-visible{outline:2px solid #355344;outline-offset:4px;border-radius:18px}.reading-still .mascot-feature-art img{animation:none!important;transform:none!important}@media(prefers-reduced-motion:reduce){.mascot-feature-art img{animation:none!important;transform:none!important}}
