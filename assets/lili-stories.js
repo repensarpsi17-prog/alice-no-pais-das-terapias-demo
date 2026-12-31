@@ -1,0 +1,8 @@
+'use strict';
+// Original fictional stories, never tailored to a child's clinical or personal data.
+window.ALICE_LILI_STORIES = Object.freeze([
+  {title:'A flor que escolheu outra cor', expression:'✿', label:'Curiosidade', text:'Lili encontrou uma flor de papel sem cor. O coelho sugeriu amarelo; a borboleta preferiu azul. A flor ficou contente ao descobrir que podia escolher sozinha. Lili trouxe mais papéis para que cada amigo inventasse seu próprio jardim.', question:'Que cores você escolheria para seu jardim imaginário?'},
+  {title:'Uma ponte de pequenas ideias', expression:'♡', label:'Gentileza', text:'Dois passarinhos queriam visitar a mesma árvore, mas a ponte de folhas estava desmontada. Lili perguntou se queriam construir juntos. Cada um trouxe uma folha e, quando precisaram, pediram ajuda à tartaruga. Havia espaço para todos passarem.', question:'Que pequena ajuda você inventaria nessa história?'},
+  {title:'O livro das pausas', expression:'☾', label:'Tranquilidade', text:'No jardim, Lili abriu um livro enorme. O coelho queria ler depressa; a tartaruga preferiu olhar uma ilustração de cada vez. Eles combinaram que cada amigo poderia dar um sinal quando quisesse fazer uma pausa. A história continuou no ritmo de todos.', question:'Como os personagens poderiam combinar uma brincadeira que agradasse aos dois?'},
+  {title:'A estrela de muitas perguntas', expression:'✧', label:'Surpresa', text:'Uma estrela de papel caiu perto da porta do jardim. Lili não sabia de onde ela vinha e convidou os amigos para inventar possibilidades. Uns imaginaram uma festa; outros, uma carta do céu. No fim, decidiram que todas as histórias podiam caber no mesmo livro.', question:'Que outro começo você inventaria para a história da estrela?'}
+]);
